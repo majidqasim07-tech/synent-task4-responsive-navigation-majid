@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f2">
+  <meta name="description" content="A responsive navigation pattern for Fieldwork Supply.">
+  <title>Fieldwork Supply | Built for the everyday</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" id="top">
+    <div class="announcement">Free delivery on orders over $75 <span>Explore the collection <span aria-hidden="true">↗</span></span></div>
+    <div class="nav-shell">
+      <a class="brand" href="#top" aria-label="Fieldwork Supply home"><span class="brand-symbol">F</span> FIELDWORK</a>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
+        <span class="menu-label">Menu</span><span class="menu-icon" aria-hidden="true"><i></i><i></i></span>
+      </button>
+      <nav class="primary-nav" id="primary-navigation" aria-label="Main navigation">
+        <a href="#collection">Collection</a>
+        <a href="#story">Our story</a>
+        <div class="nav-dropdown">
+          <button class="dropdown-toggle" type="button" aria-expanded="false" aria-controls="about-menu">Explore <span aria-hidden="true">⌄</span></button>
+          <div class="dropdown-menu" id="about-menu">
+            <a href="#materials">Materials</a>
+            <a href="#journal">Field notes</a>
+            <a href="#care">Care guide</a>
+          </div>
+        </div>
+        <a href="#contact">Contact</a>
+        <a class="nav-cta" href="#collection">Shop the range <span aria-hidden="true">↗</span></a>
+      </nav>
+      <a class="cart-link" href="#collection" aria-label="Shopping bag, 0 items">Bag <span>0</span></a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">OBJECTS FOR EVERYDAY USE</p>
+        <h1 id="hero-title">Made to be used.<br><em>Built to last.</em></h1>
+        <p>Considered essentials for the places you go and the work you do. Nothing extra. Nothing overlooked.</p>
+        <a class="text-link" href="#collection">View the collection <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="hero-art" role="img" aria-label="Abstract arrangement of durable everyday carry objects">
+        <div class="art-card card-one"><span>FIELD / 01</span></div>
+        <div class="art-card card-two"><span>DAILY KIT</span></div>
+        <div class="art-caption">TOOLS FOR THE LONG WAY ROUND</div>
+      </div>
+    </section>
+
+    <section class="intro-section" id="story">
+      <p class="eyebrow">A PRACTICAL POINT OF VIEW</p>
+      <h2>Useful things earn their place.</h2>
+      <p>We make a small range of well-considered goods, chosen for honest materials, everyday function and a long working life.</p>
+    </section>
+
+    <section class="collection-section" id="collection">
+      <div class="section-heading"><div><p class="eyebrow">THE CURRENT RANGE</p><h2>Made for the daily miles.</h2></div><a class="text-link" href="#contact">Ask about the range <span aria-hidden="true">→</span></a></div>
+      <div class="product-grid">
+        <article class="product-card"><div class="product-art product-art-one"><span>01</span></div><h3>Utility Tote</h3><p>Heavy canvas · Everyday carry</p></article>
+        <article class="product-card"><div class="product-art product-art-two"><span>02</span></div><h3>Workshop Pouch</h3><p>Waxed cotton · Small essentials</p></article>
+        <article class="product-card"><div class="product-art product-art-three"><span>03</span></div><h3>Field Bottle</h3><p>Stainless steel · On the move</p></article>
+      </div>
+    </section>
+
+    <section class="closing-section" id="contact">
+      <p class="eyebrow">HAVE A QUESTION?</p><h2>Good things start with a conversation.</h2><a class="light-link" href="mailto:hello@fieldworksupply.example">Get in touch <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+
+  <footer class="site-footer"><a class="brand" href="#top"><span class="brand-symbol">F</span> FIELDWORK</a><p>Useful by design. Made for the long run.</p><span>© <span id="year"></span> Fieldwork Supply</span></footer>
+</body>
+</html>
