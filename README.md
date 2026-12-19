@@ -1,25 +1,22 @@
 # Fieldwork Supply — Responsive Navigation
 
-A responsive retail-style landing page built to demonstrate an accessible navigation system across desktop, tablet and mobile layouts.
+A responsive retail-style landing page built to demonstrate accessible navigation across desktop, tablet and mobile layouts.
 
-## Navigation details
-
-- Desktop navigation with a working dropdown menu
-- Mobile menu with an explicit expanded state
-- Escape key closes open navigation and restores focus when appropriate
-- Dropdown closes when clicking outside it
-- Navigation links close the mobile menu after selection
-- Sticky header, skip link and visible keyboard focus
-- Layout adapts from a multi-column desktop page to a single-column mobile page
+## Highlights
+- Responsive desktop navigation and mobile menu
+- Accessible dropdown with accurate expanded state
+- Escape key closes open navigation and restores focus where appropriate
+- Dropdown closes on outside click; navigation links close the mobile menu
+- Complete responsive footer with clear site links and contact details
+- Relevant product and outdoor photography with descriptive alt text
+- Responsive product collection, editorial feature and contact section
+- Skip link, visible keyboard focus and reduced-motion support
 
 ## Run locally
-
-Open `index.html` in a modern browser. No build tools or package installation are needed.
+Open `index.html` in a modern browser. No build tools or package installation are required.
 
 ## Notes
-
-Fieldwork Supply is a fictional brand created for this front-end exercise. Product artwork is made with CSS shapes, so the page does not rely on remote images or custom font downloads.
+Fieldwork Supply is a fictional brand created for this front-end exercise. The photography is loaded from Unsplash and therefore requires an internet connection. The contact address uses the reserved `.example` domain and is illustrative only.
 
 ## Built with
-
 HTML, CSS and vanilla JavaScript.
