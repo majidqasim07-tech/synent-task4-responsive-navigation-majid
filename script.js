@@ -5,46 +5,55 @@ const dropdownToggle = document.querySelector(".dropdown-toggle");
 
 document.querySelector("#year").textContent = new Date().getFullYear();
 
-function closeMenu({ returnFocus = false } = {}) {
+function closeNavigation(restoreFocus = false) {
+  if (!menuToggle || !navigation) return;
   menuToggle.setAttribute("aria-expanded", "false");
   navigation.classList.remove("is-open");
-  dropdown.classList.remove("open");
-  dropdownToggle.setAttribute("aria-expanded", "false");
-  if (returnFocus) menuToggle.focus();
+  if (dropdown && dropdownToggle) {
+    dropdown.classList.remove("open");
+    dropdownToggle.setAttribute("aria-expanded", "false");
+  }
+  if (restoreFocus) menuToggle.focus();
 }
 
-menuToggle.addEventListener("click", () => {
-  const willOpen = menuToggle.getAttribute("aria-expanded") !== "true";
-  menuToggle.setAttribute("aria-expanded", String(willOpen));
-  navigation.classList.toggle("is-open", willOpen);
-  if (!willOpen) closeMenu();
-});
-
-dropdownToggle.addEventListener("click", () => {
-  const willOpen = dropdownToggle.getAttribute("aria-expanded") !== "true";
-  dropdownToggle.setAttribute("aria-expanded", String(willOpen));
-  dropdown.classList.toggle("open", willOpen);
-});
-
-navigation.querySelectorAll('a[href^="#"]').forEach((link) => {
-  link.addEventListener("click", () => closeMenu());
-});
-
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") {
-    const menuWasOpen = menuToggle.getAttribute("aria-expanded") === "true";
-    const dropdownWasOpen = dropdownToggle.getAttribute("aria-expanded") === "true";
-    if (menuWasOpen || dropdownWasOpen) closeMenu({ returnFocus: menuWasOpen });
-  }
-});
-
-document.addEventListener("click", (event) => {
-  if (!dropdown.contains(event.target)) {
+menuToggle?.addEventListener("click", () => {
+  const isOpen = menuToggle.getAttribute("aria-expanded") !== "true";
+  menuToggle.setAttribute("aria-expanded", String(isOpen));
+  navigation.classList.toggle("is-open", isOpen);
+  if (!isOpen && dropdown && dropdownToggle) {
     dropdown.classList.remove("open");
     dropdownToggle.setAttribute("aria-expanded", "false");
   }
 });
 
+dropdownToggle?.addEventListener("click", () => {
+  const isOpen = dropdownToggle.getAttribute("aria-expanded") !== "true";
+  dropdownToggle.setAttribute("aria-expanded", String(isOpen));
+  dropdown.classList.toggle("open", isOpen);
+});
+
+navigation?.querySelectorAll('a[href^="#"]').forEach((link) => {
+  link.addEventListener("click", () => closeNavigation());
+});
+
+document.addEventListener("click", (event) => {
+  if (dropdown && !dropdown.contains(event.target)) {
+    dropdown.classList.remove("open");
+    dropdownToggle?.setAttribute("aria-expanded", "false");
+  }
+  if (navigation && menuToggle && !navigation.contains(event.target) && !menuToggle.contains(event.target)) {
+    closeNavigation();
+  }
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    const menuWasOpen = menuToggle?.getAttribute("aria-expanded") === "true";
+    const dropdownWasOpen = dropdownToggle?.getAttribute("aria-expanded") === "true";
+    if (menuWasOpen || dropdownWasOpen) closeNavigation(menuWasOpen);
+  }
+});
+
 window.addEventListener("resize", () => {
-  if (window.innerWidth > 780) closeMenu();
+  if (window.innerWidth > 700) closeNavigation();
 });
